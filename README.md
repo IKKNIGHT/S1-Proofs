@@ -5,6 +5,7 @@ Small open problems in mathematics, attacked with computer search and settled in
 **Rules this repo follows**
 * A problem counts as resolved only if Lean checks the proof with no `sorry`. Each `Problems/*/Proof.lean` file's main theorem depends only on
   the standard axioms `propext`, `Classical.choice` and `Quot.sound`. All finite computations go through kernel `decide`; there is no `native_decide`.
+* Full write-ups only for genuinely new findings; other folders just say nothing new was found.
 * Every folder says whether the result is **new** or an **independent re-proof** of something someone else already did.
   Small open problems are being worked through quickly in 2026, often by AI-assisted groups, so we searched GitHub and arXiv before claiming anything.
 * Searches that find nothing are reported as evidence, never as proofs.
@@ -24,7 +25,7 @@ Small open problems in mathematics, attacked with computer search and settled in
 | OEIS A262880 (i), (ii) | open: no counterexample up to 10⁹ | — | — | same |
 | OEIS A303656, A308734, A281976 | open: no counterexample up to 10⁹ | — | — | same |
 
-That covers 20 problems: 5 resolved and checked in Lean, 15 searched and still open (one of those, WOWII 84, was solved by someone else).
+**Nothing new this round.** All 5 Lean results re-check things others found first. The other 15 searches turned up nothing.
 
 ## Layout
 ```
