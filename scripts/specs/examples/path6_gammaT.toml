@@ -1,0 +1,5 @@
+name="Path6GammaT"
+title="Toy: every tree on n >= 3 vertices has gammaT <= n/2 - 1 (false)"
+graph6="EhCG"
+class=["tree","n >= 3"]
+conclusion="gammaT <= n/2 - 1"

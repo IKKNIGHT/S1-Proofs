@@ -1,0 +1,10 @@
+name = "WOWII319"
+title = "Written on the Wall II, Conjecture 319"
+description = """
+If `G` is connected on `n > 1` vertices and `max_v dist_even(v) = γ(G)`, then `G` is well
+totally dominated (all minimal total dominating sets have the same size)."""
+graph6 = "IwEGaCOGG"
+graph_name = "G3"
+class = ["n > 1", "connected"]
+premises = ["maxDistEven = gamma"]
+conclusion = "wellTotallyDominated"

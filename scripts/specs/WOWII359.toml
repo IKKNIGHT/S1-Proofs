@@ -1,0 +1,9 @@
+name = "WOWII359"
+title = "Written on the Wall II, Conjecture 359"
+description = """
+For every tree `T` on `n > 2` vertices, `γₜ(T) ≥ ecc(C)/2 + comp(⟨S ∪ L⟩)`, where `L` is the
+set of leaves."""
+graph6 = "RhCGGCGOC??@?@??_?G?@??C?@??O?"
+graph_name = "Q3"
+class = ["tree", "n > 2"]
+conclusion = "eccC/2 + comp(S+L) <= gammaT"

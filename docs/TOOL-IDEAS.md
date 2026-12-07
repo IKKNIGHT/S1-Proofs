@@ -11,6 +11,7 @@ formal-conjectures and teorth/erdosproblems, and return a dated status card with
 **Status:** built in [`tools/still_open`](../tools/still_open) (Palomar not covered).
 
 ## 2. Counterexample-to-Lean compiler
+**Status:** built for graph conjectures: `scripts/cex2lean.py` ([docs](../scripts/CEX2LEAN.md)). Integer witnesses are still to do.
 **Pain:** every disproof had the same shape: a concrete graph or number, invariant values, and a finite check.
 **Tool:** feed it a graph6 string (or integer witness) and a conjecture template. It emits a Lean file with the graph,
 a certified distance matrix (we already have `scripts/lean_graph.py` + `DistCert`), witness sets for upper bounds, and

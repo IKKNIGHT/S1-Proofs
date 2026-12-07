@@ -1,0 +1,5 @@
+name="Path5"
+title="Toy: P5 is NOT a counterexample to WOWII 358; the tool must refuse"
+graph6="DhC"
+class=["tree"]
+conclusion="eccC/2 + isolates(S) <= gammaT"
