@@ -1,5 +1,6 @@
 # S1-Proofs
 
+
 Small open problems in mathematics, attacked with computer search and settled in **Lean 4 + Mathlib** where possible.
 
 **Rules this repo follows**
