@@ -36,6 +36,7 @@ leaving only small `sorry`s to fill in.
 ## 6. Offline Mathlib cache mirror
 **Pain:** the sandbox could not reach `cache.mathlib.org`, so Mathlib was compiled from source (about 45 minutes).
 **Tool:** a pre-built Mathlib cache in GitHub Releases (which were reachable), or a devcontainer image with Mathlib already built.
+**Status:** built. See `scripts/setup-lean.sh` and `.github/workflows/mathlib-cache.yml`.
 
 ## 7. Distributed search runner with certificates
 **Pain:** searches to 10⁹ or over 10-vertex graphs are fine on one machine, but going further (11–12 vertices, 10¹¹) needs sharding and
