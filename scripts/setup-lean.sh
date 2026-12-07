@@ -63,12 +63,12 @@ else
   rm -rf .lake/packages
   mkdir -p .lake
   if command -v zstd >/dev/null 2>&1 || { [ "$(id -u)" = 0 ] && apt-get install -y -qq zstd >/dev/null 2>&1; }; then
-    (cd "$dl" && cat $parts) | zstd -d -q | tar -xf -
+    (cd "$dl" && cat $parts) | zstd -d -q | tar --no-same-owner -xf -
   else
     python3 -c 'import zstandard' 2>/dev/null || python3 -m pip install -q --user zstandard
     (cd "$dl" && cat $parts) | python3 -c '
 import sys, zstandard
-zstandard.ZstdDecompressor().copy_stream(sys.stdin.buffer, sys.stdout.buffer)' | tar -xf -
+zstandard.ZstdDecompressor().copy_stream(sys.stdin.buffer, sys.stdout.buffer)' | tar --no-same-owner -xf -
   fi
   echo "==> Checking that nothing in Mathlib needs rebuilding"
   "$LAKE" build --no-build Mathlib
