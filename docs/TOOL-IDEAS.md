@@ -8,6 +8,7 @@ a proof in a Japanese preprint, a Lean file in someone's repo.
 **Tool:** given a problem ID (WOWII 358, Erdős 647, OEIS A262824), search GitHub code, arXiv, Zenodo, the Palomar registry,
 formal-conjectures and teorth/erdosproblems, and return a dated status card with links: "claimed solved by X (Lean, CI green)",
 "attempt without Lean", or "nothing found". Run it before any work starts and again before publishing.
+**Status:** built in [`tools/still_open`](../tools/still_open) (Palomar not covered).
 
 ## 2. Counterexample-to-Lean compiler
 **Pain:** every disproof had the same shape: a concrete graph or number, invariant values, and a finite check.
