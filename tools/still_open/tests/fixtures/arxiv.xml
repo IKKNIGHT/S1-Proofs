@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>arXiv Query</title>
+  <entry>
+    <id>http://arxiv.org/abs/2610.01234v1</id>
+    <published>2026-10-02T17:59:59Z</published>
+    <title>Counterexamples to Graffiti.pc Conjectures 358 and 359</title>
+    <summary>We exhibit a tree on 19 vertices refuting Written on the Wall II Conjecture 358.</summary>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2501.00001v2</id>
+    <published>2025-01-01T00:00:00Z</published>
+    <title>Automated conjecturing in graph theory</title>
+    <summary>A survey of Graffiti and its successors.</summary>
+  </entry>
+</feed>

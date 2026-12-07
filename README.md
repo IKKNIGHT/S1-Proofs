@@ -1,5 +1,6 @@
 # S1-Proofs
 
+
 Small open problems in mathematics, attacked with computer search and settled in **Lean 4 + Mathlib** where possible.
 
 **Rules this repo follows**
@@ -35,13 +36,18 @@ Attempts/<name>/      searches for problems that are still open: code, logs, wri
 scripts/lean_graph.py turns a graph6 string into Lean definitions plus a certified distance matrix
 scripts/cex2lean.py   counterexample spec (graph6 + conjecture) -> Lean refutation; see scripts/CEX2LEAN.md
 Problems/Generated/   files written by cex2lean.py (WOWII 319/358/359 regenerated as a test)
+tools/still_open/     "is it still open?" checker: run it before starting a problem and before publishing
 docs/TOOL-IDEAS.md    ideas for tools that would make this kind of work faster
 ```
 
 ## Building
 Lean `v4.36.0`, Mathlib `v4.36.0` (see `lean-toolchain`, `lakefile.toml`).
 ```
-lake exe cache get   # if your network allows it; otherwise `lake build` compiles Mathlib from source
+lake exe cache get   # if your network can reach cache.mathlib.org
 lake build
 ```
+If it can't (for example in a sandbox that only reaches github.com), run `scripts/setup-lean.sh` instead of `lake exe cache get`.
+It downloads the Lean toolchain and a prebuilt Mathlib from this repo's GitHub Releases, which takes a few minutes instead of the
+45 or so that compiling Mathlib from source takes. The *Mathlib cache* workflow (`.github/workflows/mathlib-cache.yml`) publishes
+a new release whenever `lean-toolchain` or `lake-manifest.json` changes; you can also start it by hand from the Actions tab.
 Graph searches need nauty (`geng`, `gentreeg`, `copyg`) and a C compiler.

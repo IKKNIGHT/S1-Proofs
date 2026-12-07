@@ -1,0 +1,24 @@
+- number: "646"
+  prize: "no"
+  status:
+    state: "open"
+    last_update: "2025-08-31"
+  tags: ["number theory"]
+
+- number: "647"
+  prize: "£25"
+  informal_status:
+    state: "verifiable"
+    last_update: "2025-08-31"
+  formal_status:
+    state: "unformalized"
+  status:
+    state: "verifiable"
+    last_update: "2025-08-31"
+  oeis: ["A062249"]
+
+- number: "648"
+  status:
+    state: "disproved (Lean)"
+    last_update: "2026-09-03"
+  comments: "see forum"

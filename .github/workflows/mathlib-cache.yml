@@ -1,0 +1,115 @@
+# Builds (well, downloads from cache.mathlib.org, which GitHub runners can reach) the Mathlib
+# version pinned in lake-manifest.json, packs .lake/packages, and publishes it as a GitHub Release.
+# scripts/setup-lean.sh downloads that release in sandboxes that can't reach cache.mathlib.org.
+name: Mathlib cache
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild even if a release for this Mathlib version already exists"
+        type: boolean
+        default: false
+  push:
+    paths:
+      - lean-toolchain
+      - lake-manifest.json
+      - lakefile.toml
+      - scripts/cache-tag.sh
+      - .github/workflows/mathlib-cache.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mathlib-cache
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Work out release tag
+        id: tag
+        run: |
+          tag=$(scripts/cache-tag.sh)
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "Release tag: $tag"
+          if gh release view "$tag" >/dev/null 2>&1 && [ "${{ inputs.force }}" != "true" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Release $tag already exists; nothing to do."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Free disk space
+        if: steps.tag.outputs.exists == 'false'
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Install elan
+        if: steps.tag.outputs.exists == 'false'
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib and its prebuilt cache
+        if: steps.tag.outputs.exists == 'false'
+        run: |
+          lake exe cache get
+          # Fails if anything in Mathlib (or its dependencies) would still need compiling.
+          lake build --no-build Mathlib
+
+      - name: Shrink package git histories
+        if: steps.tag.outputs.exists == 'false'
+        run: |
+          # Lake only needs HEAD at the manifest rev and origin at the manifest URL,
+          # so replace each full clone with a depth-1 one at the same commit.
+          for d in .lake/packages/*/; do
+            url=$(git -C "$d" remote get-url origin)
+            rev=$(git -C "$d" rev-parse HEAD)
+            rm -rf "$d/.git"
+            git -C "$d" init -q
+            git -C "$d" remote add origin "$url"
+            git -C "$d" fetch -q --depth 1 origin "$rev"
+            git -C "$d" reset -q "$rev"
+            git -C "$d" checkout -q --detach "$rev"
+            echo "$d $(git -C "$d" rev-parse HEAD)"
+          done
+          lake build --no-build Mathlib
+          du -sh .lake/packages
+
+      - name: Pack
+        if: steps.tag.outputs.exists == 'false'
+        run: |
+          mkdir dist
+          tar -cf - .lake/packages | zstd -T0 -12 -q -o dist/mathlib-cache.tar.zst
+          # Release assets are capped at 2 GiB each.
+          cd dist
+          split -b 1900m -d -a 2 mathlib-cache.tar.zst mathlib-cache.tar.zst.part
+          rm mathlib-cache.tar.zst
+          sha256sum mathlib-cache.tar.zst.part* > SHA256SUMS
+          cat SHA256SUMS
+          ls -la
+
+      - name: Publish release
+        if: steps.tag.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
+          cat > notes.md <<NOTES
+          Prebuilt \`.lake/packages\` (Mathlib + dependencies, compiled oleans) for
+          toolchain \`$(cat lean-toolchain)\` and Mathlib commit \`$(scripts/cache-tag.sh --mathlib-rev)\`.
+
+          Built by the *Mathlib cache* workflow from commit ${GITHUB_SHA}.
+          Use \`scripts/setup-lean.sh\` to install it; it checks \`SHA256SUMS\`.
+          NOTES
+          gh release create "$TAG" dist/* --title "Mathlib cache $TAG" --notes-file notes.md --target "$GITHUB_SHA" --latest=false
