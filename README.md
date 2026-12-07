@@ -34,6 +34,7 @@ S1Proofs/Common/      shared Lean: BFS distance certificates, graph invariants, 
 Problems/<name>/      Proof.lean (Lean statement + proof), README.md (write-up), search code
 Attempts/<name>/      searches for problems that are still open: code, logs, write-up
 scripts/lean_graph.py turns a graph6 string into Lean definitions plus a certified distance matrix
+tools/still_open/     "is it still open?" checker: run it before starting a problem and before publishing
 docs/TOOL-IDEAS.md    ideas for tools that would make this kind of work faster
 ```
 
