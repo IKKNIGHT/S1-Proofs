@@ -96,3 +96,17 @@ theorem DistCert.eccent_eq [Fintype V] [Nonempty V] {D : V → V → ℕ} (h : D
     exact le_iSup (fun v => G.edist s v) v
 
 end S1Proofs
+
+namespace S1Proofs
+
+open SimpleGraph
+
+variable {V : Type*} {G : SimpleGraph V}
+
+theorem DistCert.dist_eq {D : V → V → ℕ} (h : DistCert G D) (s v : V) :
+    G.dist s v = D s v := by
+  have := (h.reachable s v).coe_dist_eq_edist
+  rw [h.edist_eq] at this
+  exact_mod_cast this
+
+end S1Proofs
