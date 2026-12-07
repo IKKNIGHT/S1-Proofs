@@ -1,0 +1,9 @@
+name = "WOWII359_radius"
+title = "Written on the Wall II, Conjecture 359 (ecc(C) read as the radius)"
+description = """
+For every tree `T` on `n > 2` vertices, `γₜ(T) ≥ ecc(C)/2 + comp(⟨S ∪ L⟩)`, where `L` is the
+set of leaves."""
+graph6 = "RhCGGCGOC??@?@??_?G?@??C?@??O?"
+graph_name = "Q3"
+class = ["tree", "n > 2"]
+conclusion = "radius/2 + comp(S+L) <= gammaT"

@@ -1,0 +1,6 @@
+name="Path6Premises"
+title="Toy: premises, comp lower bound, gamma both ways"
+graph6="EhCG"
+class=["tree"]
+premises=["gamma >= 2", "comp(L) >= 2"]
+conclusion="gammaT < gamma + 1"

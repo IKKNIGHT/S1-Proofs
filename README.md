@@ -33,6 +33,8 @@ S1Proofs/Common/      shared Lean: BFS distance certificates, graph invariants, 
 Problems/<name>/      Proof.lean (Lean statement + proof), README.md (write-up), search code
 Attempts/<name>/      searches for problems that are still open: code, logs, write-up
 scripts/lean_graph.py turns a graph6 string into Lean definitions plus a certified distance matrix
+scripts/cex2lean.py   counterexample spec (graph6 + conjecture) -> Lean refutation; see scripts/CEX2LEAN.md
+Problems/Generated/   files written by cex2lean.py (WOWII 319/358/359 regenerated as a test)
 docs/TOOL-IDEAS.md    ideas for tools that would make this kind of work faster
 ```
 

@@ -1,0 +1,5 @@
+name="Path6Diam"
+title="Toy: linear bound on diam + m (false)"
+graph6="EhCG"
+class=["connected"]
+conclusion="diam + m <= 2*radius + leaves - 1"
