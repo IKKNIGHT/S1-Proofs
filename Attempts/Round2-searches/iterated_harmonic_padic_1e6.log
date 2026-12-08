@@ -1,0 +1,6 @@
+p=11 k=7: p^2 | H_k
+p=43 k=29: p^2 | H_k
+p=1153 k=297: p^2 | H_k
+p=16843 Wolstenholme prime (p^3 | H_{p-1})
+p=333517 k=292807: p^2 | H_k
+primes 5..1000000 checked=78496 bad=4 wolstenholme=1

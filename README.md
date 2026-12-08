@@ -28,6 +28,16 @@ Small open problems in mathematics, attacked with computer search and settled in
 
 **Nothing new this round.** All 5 Lean results re-check things others found first. The other 15 searches turned up nothing.
 
+## Status (round 2, Dec 2026)
+
+| Problem | Result | Lean | New? | Folder |
+|---|---|---|---|---|
+| Iterated harmonic numbers, `j = 2` (arXiv:2303.02832) | **general reduction**: the conjecture follows from (★) `v_p(h₂(p−1)) < 0` for all primes `p ≥ 3`; (★) checked for `p < 10⁶` | ✅ (reduction, all `n`) | partial result, likely new | [Problems/IteratedHarmonic](Problems/IteratedHarmonic) |
+| Graceful difference labelings of `C_a + C_b`, `a, b` odd (arXiv:1908.11300) | **True** for all odd `a, b ≥ 3` | ✅ | re-proof (EmircanEsen on Left to Solve did it first) | [Problems/GDLTwoOddCircuits](Problems/GDLTwoOddCircuits) |
+| 7 more problems (multiset dimension, 3-flow-critical graphs, sextet polynomials, …) | open: no counterexample in the ranges searched | — | — | [Attempts/Round2-searches](Attempts/Round2-searches) |
+
+**Round 2: no problem fully solved.** The iterated-harmonic reduction is a real general proof, checked in Lean, but it needs (★), which is still open.
+
 ## Layout
 ```
 S1Proofs/Common/      shared Lean: BFS distance certificates, graph invariants, BFS spanning trees
